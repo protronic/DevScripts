@@ -38,7 +38,7 @@
       "type": "info"
     },
     {
-      "text": "Behind a reverse proxy, add its public host name to FORGEJO_MCP_ALLOWED_HOSTS in /opt/forgejo-mcp/.env (or set var_allowed_hosts) and restart forgejo-mcp, otherwise requests are refused.",
+      "text": "Only the container IP and host name are accepted as Host. For a reverse proxy or another DNS name, add it to FORGEJO_MCP_ALLOWED_HOSTS in /opt/forgejo-mcp/.env (or set var_allowed_hosts) and restart forgejo-mcp.",
       "type": "warning"
     },
     {
@@ -58,7 +58,7 @@
       "name": "var_allowed_hosts",
       "label": "Additional Host Names",
       "type": "text",
-      "help": "Comma-separated host names clients use to reach the server, for example mcp.example.org. The container IP is always allowed"
+      "help": "Comma-separated host names clients use to reach the server, for example mcp.example.org. The container IP and host name are always allowed"
     }
   ]
 }

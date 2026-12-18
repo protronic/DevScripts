@@ -54,6 +54,13 @@ EOF
   exit
 }
 
+if [[ -n "${mode:-}" ]]; then
+  if [[ -z "${var_forgejo_url:-}" ]]; then
+    msg_error "var_forgejo_url is required for unattended installs."
+    exit 64
+  fi
+fi
+
 start
 build_container
 description

@@ -13,10 +13,12 @@ setting_up_container
 network_check
 update_os
 
-var_forgejo_url="$(prompt_input_required "Forgejo URL (for example https://forgejo.example.org)" "https://forgejo.example.org" 120 "var_forgejo_url")"
+if [[ -z "${var_forgejo_url:-}" ]]; then
+  read -r -p "${TAB3}Forgejo URL (e.g. https://forgejo.example.org): " var_forgejo_url || true
+fi
 var_forgejo_url="${var_forgejo_url%/}"
 if [[ ! "$var_forgejo_url" =~ ^https?://[^[:space:]/]+(/[^[:space:]]*)?$ ]]; then
-  msg_error "Invalid Forgejo URL '${var_forgejo_url}'. Set var_forgejo_url to an address such as https://forgejo.example.org."
+  msg_error "No valid Forgejo URL provided ('${var_forgejo_url}'). Set var_forgejo_url to an address such as https://forgejo.example.org."
   exit 64
 fi
 
@@ -30,7 +32,7 @@ msg_info "Configuring Forgejo MCP"
 cat <<EOF >/opt/forgejo-mcp/.env
 FORGEJO_URL=${var_forgejo_url}
 FORGEJO_MCP_HOST=0.0.0.0
-FORGEJO_MCP_ALLOWED_HOSTS=${LOCAL_IP}${var_allowed_hosts:+,${var_allowed_hosts}}
+FORGEJO_MCP_ALLOWED_HOSTS=${LOCAL_IP},$(hostname)${var_allowed_hosts:+,${var_allowed_hosts}}
 EOF
 msg_ok "Configured Forgejo MCP"
 
