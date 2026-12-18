@@ -1,0 +1,65 @@
+{
+  "name": "Tuwunel",
+  "slug": "tuwunel",
+  "categories": [22],
+  "date_created": "2026-12-17",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8008,
+  "documentation": "https://matrix-construct.github.io/tuwunel/",
+  "website": "https://tuwunel.chat/",
+  "repository": "https://github.com/matrix-construct/tuwunel",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/matrix.webp",
+  "description": "Tuwunel is a high-performance Matrix homeserver written in Rust and the successor to conduwuit. It hosts federated, end-to-end encrypted chat with an embedded RocksDB database and can sign users in through OIDC providers such as Keycloak, LDAP or JWT.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/tuwunel.sh",
+      "config_path": "/etc/tuwunel/tuwunel.toml",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 10,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The Matrix server name is part of every user and room ID and cannot be changed without wiping the database. Choose the final domain during installation.",
+      "type": "warning"
+    },
+    {
+      "text": "Matrix clients need HTTPS: put a reverse proxy with a valid certificate in front and forward /_matrix, /_tuwunel and /.well-known/matrix to port 8008.",
+      "type": "info"
+    },
+    {
+      "text": "The first account you register becomes the server admin. Registration needs the token from /etc/tuwunel/tuwunel.toml.",
+      "type": "info"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_server_name",
+      "label": "Matrix Server Name",
+      "type": "text",
+      "required": true,
+      "help": "Domain used in user and room IDs, for example example.com. Cannot be changed later"
+    },
+    {
+      "name": "var_registration_token",
+      "label": "Registration Token",
+      "type": "password",
+      "secret": true,
+      "help": "Token new users must enter to register, without double quotes. Generated when left empty"
+    }
+  ]
+}
