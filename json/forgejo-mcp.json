@@ -1,0 +1,64 @@
+{
+  "name": "Forgejo MCP",
+  "slug": "forgejo-mcp",
+  "categories": [20],
+  "date_created": "2026-12-18",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8080,
+  "documentation": "https://git.b4mad.industries/agentic-forges/forgejo-mcp#readme",
+  "website": "https://git.b4mad.industries/agentic-forges/forgejo-mcp",
+  "repository": "https://git.b4mad.industries/agentic-forges/forgejo-mcp",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/forgejo.webp",
+  "description": "Forgejo MCP Server connects AI assistants to a Forgejo instance through the Model Context Protocol. Over streamable HTTP it offers tools for issues, pull requests, files, releases and Actions, and each client acts with its own Forgejo access token.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/forgejo-mcp.sh",
+      "config_path": "/opt/forgejo-mcp/.env",
+      "resources": {
+        "cpu": 1,
+        "ram": 512,
+        "hdd": 2,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The endpoint is http://<IP>:8080/mcp. Every request needs a Forgejo access token in the Authorization header (Bearer or token); the server stores none.",
+      "type": "info"
+    },
+    {
+      "text": "Only the container IP and host name are accepted as Host. For a reverse proxy or another DNS name, add it to FORGEJO_MCP_ALLOWED_HOSTS in /opt/forgejo-mcp/.env (or set var_allowed_hosts) and restart forgejo-mcp.",
+      "type": "warning"
+    },
+    {
+      "text": "The service only starts when the Forgejo URL answers. Use an account with minimal rights: the token decides what a client may read and change.",
+      "type": "warning"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_forgejo_url",
+      "label": "Forgejo URL",
+      "type": "text",
+      "required": true,
+      "help": "Address of the Forgejo instance, for example https://forgejo.example.org"
+    },
+    {
+      "name": "var_allowed_hosts",
+      "label": "Additional Host Names",
+      "type": "text",
+      "help": "Comma-separated host names clients use to reach the server, for example mcp.example.org. The container IP and host name are always allowed"
+    }
+  ]
+}
