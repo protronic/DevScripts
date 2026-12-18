@@ -1,0 +1,65 @@
+{
+  "name": "Conduit",
+  "slug": "conduit",
+  "categories": [22],
+  "date_created": "2026-12-15",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 6167,
+  "documentation": "https://docs.conduit.rs/",
+  "website": "https://conduit.rs/",
+  "repository": "https://gitlab.com/famedly/conduit",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/conduit.webp",
+  "description": "Conduit is a lightweight Matrix homeserver written in Rust. It ships as a single binary with an embedded RocksDB database and lets you host federated, end-to-end encrypted chat for a family, a team or a company on small hardware.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/conduit.sh",
+      "config_path": "/opt/conduit_data/conduit.toml",
+      "resources": {
+        "cpu": 1,
+        "ram": 1024,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The Matrix server name is part of every user and room ID and cannot be changed after the first start. Choose the final domain during installation.",
+      "type": "warning"
+    },
+    {
+      "text": "Matrix clients need HTTPS: put a reverse proxy with a valid certificate in front and forward /_matrix and /.well-known/matrix to port 6167.",
+      "type": "info"
+    },
+    {
+      "text": "The first account you register becomes the server admin. Registration needs the registration_token from /opt/conduit_data/conduit.toml.",
+      "type": "info"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_server_name",
+      "label": "Matrix Server Name",
+      "type": "text",
+      "required": true,
+      "help": "Domain used in user and room IDs, for example example.com. Cannot be changed later"
+    },
+    {
+      "name": "var_registration_token",
+      "label": "Registration Token",
+      "type": "password",
+      "secret": true,
+      "help": "Token new users must enter to register, without double quotes. Generated when left empty"
+    }
+  ]
+}
